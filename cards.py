@@ -39,7 +39,7 @@ f=card(3,"Seven times the brain that\nother mammals predict","Each dot is one sp
 a=axes(f,[0.13,0.215,0.82,0.54]); o=D[(D.order!="Primates")]; p=D[(D.order=="Primates")&(D.name!="Human")]; h=D[D.name=="Human"].iloc[0]; x=np.logspace(-2.5,4,60)
 a.loglog(o.bodywt,o.brainwt,"o",color=NAVY,ms=7,alpha=.75,label="other mammals"); a.loglog(p.bodywt,p.brainwt,"s",color="#2a9d8f",ms=8,label="other primates"); a.loglog(h.bodywt,h.brainwt,"*",color=OR,ms=22,label="human (not in the fit)")
 a.loglog(x,10**N.a["all"]*x**N.b["all"],color=INK,lw=2,label="fit on 55 species"); a.vlines(h.bodywt,Q.expected_kg[0],h.brainwt*.8,color=OR,lw=2,ls=":")
-a.text(24,.62,"7.1x",color=OR,fontsize=17,fontweight="bold")
+a.text(17,.68,"7.1x",color=OR,fontsize=17,fontweight="bold")
 a.annotate("macaque",(6.8,.179),(1.1,.42),fontsize=13,color=GREY,arrowprops=dict(arrowstyle="-",color=GREY)); a.annotate("cow",(600,.423),(900,.13),fontsize=13,color=GREY,arrowprops=dict(arrowstyle="-",color=GREY))
 a.legend(fontsize=13.5,frameon=False,loc="upper left"); a.set_ylim(1e-4,60); a.set_xlabel("body weight, kg",fontsize=14); a.set_ylabel("brain weight, kg",fontsize=14)
 T(f,65,945,"Slope b = 0.75 (95% interval 0.70 to 0.81).",17.5)
